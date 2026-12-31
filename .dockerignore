@@ -1,0 +1,29 @@
+# Dependencies
+node_modules
+*/node_modules
+
+# Build outputs
+dist
+client/dist
+build
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!server/.env.example
+
+# VCS & editor files
+.git
+.gitignore
+.vscode
+.idea
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Docs & desktop shell (not needed in container images)
+README.md
+desktop/dist
+desktop/out

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+client/dist/
+.env
+server/.env
+*.log
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
