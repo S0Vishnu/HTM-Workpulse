@@ -1,4 +1,4 @@
-# WorkPulse
+# HTM
 
 Internal work management for admin-created employee accounts, projects, hourly reports, and flexible time entries.
 

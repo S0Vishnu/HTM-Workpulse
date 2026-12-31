@@ -568,7 +568,7 @@ app.get(
     });
 
     res.setHeader("Content-Type", "text/csv; charset=utf-8");
-    res.setHeader("Content-Disposition", `attachment; filename="workpulse-logs-${todayISO()}.csv"`);
+    res.setHeader("Content-Disposition", `attachment; filename="htm-logs-${todayISO()}.csv"`);
     res.send([header.join(","), ...rows].join("\n"));
   })
 );
@@ -817,7 +817,7 @@ const start = async () => {
   const password = process.env.ADMIN_PASSWORD;
   if (email && password && !(await User.exists({ email }))) {
     await User.create({
-      name: process.env.ADMIN_NAME?.trim() || "WorkPulse Admin",
+      name: process.env.ADMIN_NAME?.trim() || "HTM Admin",
       email,
       role: "admin",
       passwordHash: await bcrypt.hash(password, 12),
@@ -825,7 +825,7 @@ const start = async () => {
     console.log(`Initial admin created: ${email}`);
   }
   server = app.listen(PORT, "0.0.0.0", () => {
-    console.log(`WorkPulse API listening on http://0.0.0.0:${PORT}`);
+    console.log(`HTM API listening on http://0.0.0.0:${PORT}`);
   });
 };
 

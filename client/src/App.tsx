@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import {
-  Activity,
   AlertTriangle,
   Archive,
   ArchiveRestore,
@@ -28,6 +27,7 @@ import {
   X,
 } from "lucide-react";
 import { apiRequest, ApiError, downloadCsv } from "./api";
+import { BrandLogo } from "./components/BrandLogo";
 import { DayHourStrip, ProjectBreakdown, WeekTrendChart } from "./components/Charts";
 import { EmptyState, LogTable } from "./components/LogTable";
 import { ConfirmDialog, Modal } from "./components/Modal";
@@ -531,7 +531,7 @@ export default function App() {
       await downloadCsv(
         `/logs/export${qs ? `?${qs}` : ""}`,
         token,
-        `workpulse-report-${repFrom || "all"}-to-${repTo || todayISO()}.csv`
+        `htm-report-${repFrom || "all"}-to-${repTo || todayISO()}.csv`
       );
       setNotice("CSV report downloaded");
     } catch (err) {
@@ -582,10 +582,10 @@ export default function App() {
   if (authChecking) {
     return (
       <div className="splash-screen">
-        <div className="brand-icon lg">
-          <Activity size={24} />
+        <div className="splash-logo">
+          <BrandLogo theme="light" size="lg" iconOnly />
         </div>
-        <p>Loading WorkPulse…</p>
+        <p>Loading HTM…</p>
       </div>
     );
   }
@@ -596,10 +596,7 @@ export default function App() {
       <main className="login-wrap">
         <section className="login-art">
           <div className="brand">
-            <span className="brand-icon">
-              <Activity size={20} />
-            </span>
-            workpulse
+            <BrandLogo theme="dark" size="lg" />
           </div>
           <div className="login-copy">
             <span className="eyebrow">INTERNAL WORKSPACE</span>
@@ -629,10 +626,7 @@ export default function App() {
 
         <form className="login-panel" onSubmit={signIn}>
           <div className="mobile-brand">
-            <span className="brand-icon sm">
-              <Activity size={17} />
-            </span>
-            WorkPulse
+            <BrandLogo theme="light" size="md" />
           </div>
           <div>
             <span className="eyebrow">WELCOME BACK</span>
@@ -747,10 +741,7 @@ export default function App() {
 
       <aside className={`sidebar ${mobileOpen ? "open" : ""}`}>
         <div className="brand">
-          <span className="brand-icon">
-            <Activity size={19} />
-          </span>
-          workpulse
+          <BrandLogo theme="dark" size="md" />
         </div>
         <div className="workspace-label">WORKSPACE</div>
         <nav aria-label="Primary">

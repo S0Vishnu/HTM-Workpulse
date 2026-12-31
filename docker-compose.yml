@@ -27,7 +27,7 @@ services:
       MONGODB_URI: mongodb://mongo:27017/${MONGO_DB:-workpulse}
       JWT_SECRET: ${JWT_SECRET:-dev-only-change-this-secret-key-before-prod}
       CLIENT_ORIGIN: ${CLIENT_ORIGIN:-http://localhost:5173}
-      ADMIN_NAME: ${ADMIN_NAME:-WorkPulse Admin}
+      ADMIN_NAME: ${ADMIN_NAME:-HTM Admin}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ChangeThisPassword123!}
     ports:
